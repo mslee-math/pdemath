@@ -12,14 +12,16 @@ window.WORKSHOP = {
 
   heroSubtitle: 'Winter Workshop 2027',
   heroTitle: 'PDE and Applied Mathematics',
-  heroDescription: 'Details for the 2027 workshop will be announced soon.',
-  dates: 'Dates TBA',
-  location: 'Venue TBA',
+  heroDescription: 'Join us for two days of research presentations in Machine Learning, Partial Differential Equations, and Applied Mathematics.',
+  dates: 'January 15-16, 2027',
+  location: 'Incheon, South Korea',
 
-  overview: 'The 2027 Winter Workshop on PDE and Applied Mathematics continues the <a href="../2026/" style="color:var(--color-accent);">2026 workshop</a>. More details will be announced soon.',
+  overview: 'The 2027 Winter Workshop on PDE and Applied Mathematics continues the <a href="2026/" style="color:var(--color-accent);">2026</a> and <a href="2024/" style="color:var(--color-accent);">2024</a> workshops. It will be held on January 15-16, 2027 in Incheon. More details will be announced soon.',
 
   // 예: { day: 'Dec 31', year: '2026', title: 'Registration Deadline', text: 'Last day to register for the workshop' },
-  importantDates: [],
+  importantDates: [
+    { day: 'Jan 15-16', year: '2027', title: 'Workshop Dates', text: 'Two-day workshop in Incheon<br>Specific venue to be announced' },
+  ],
 
   // 예:
   // { nameKo: '홍길동 교수님', nameEn: 'Gildong Hong', affiliation: 'OO대학교 수학과',
@@ -41,22 +43,20 @@ window.WORKSHOP = {
 
   photos: [], // 예: { src: 'photo/group1.jpeg', caption: 'Group Photo 1' }
 
-  venue: { nameKo: '', nameEn: '', details: [], mapUrl: '' },
+  venue: { nameKo: '인천', nameEn: 'Incheon', details: ['Specific venue to be announced (추후 공지)'], mapUrl: '' },
 
-  // 아래 조직위원/연락처는 2026 페이지에서 그대로 가져온 것입니다. 2027에 맞게 수정하세요.
   organizers: [
-    { nameKo: '최준호', nameEn: 'Junho Choi', affiliation: 'KAIST' },
+    { nameKo: '조성웅', nameEn: 'Sung Woong Cho', affiliation: '인하대학교<br>Inha University' },
     { nameKo: '설윤창', nameEn: 'Yunchang Seol', affiliation: '전남대학교<br>Chonnam National University' },
-    { nameKo: '이명수', nameEn: 'Myungsu Lee', affiliation: '서울대학교<br>Seoul National University' },
-    { nameKo: '최재성', nameEn: 'Jaesung Choi', affiliation: 'KIAS' },
+    { nameKo: '이재용', nameEn: 'Jaeyong Lee', affiliation: '중앙대학교<br>Chung-Ang University' },
   ],
+  // 이메일은 @ 대신 [at] 으로 적습니다 (크롤링 방지).
   contacts: [
-    { name: '이명수', email: 'msl3573@snu.ac.kr' },
-    { name: '최준호', email: 'junho_choi@kaist.ac.kr' },
-    { name: '설윤창', email: 'ycseol@jnu.ac.kr' },
-    { name: '최재성', email: 'joseph9463@kias.re.kr' },
+    { name: '조성웅', email: 'swcho95kr [at] inha.ac.kr' },
+    { name: '설윤창', email: 'ycseol [at] chonnam.ac.kr' },
+    { name: '이재용', email: 'jaeyong [at] cau.ac.kr' },
   ],
 
-  logos: [],        // 예: { src: '../2026/kias.png', alt: 'KIAS' }
-  sponsorText: '',  // 예: 'OO대학교 수학과 · 수학연구소'
+  logos: [],        // 예: { src: 'inha.png', alt: 'Inha University' } (로고 파일을 2027 폴더에 올린 뒤)
+  sponsorText: '인하대학교 · 전북대학교 G-LAMP',
 };
