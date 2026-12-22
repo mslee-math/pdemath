@@ -10,6 +10,10 @@
   const hasItems = (a) => Array.isArray(a) && a.length > 0;
   const tba = (msg) => '<div class="tba-box">' + (msg || 'To be announced') + '</div>';
   const stagger = (i) => 'stagger-' + ((i % 4) + 1);
+  // file paths in data.js are relative to the edition folder (e.g. 2027/)
+  const P = (s) => /^(https?:|\/|data:|\.\.\/)/.test(s) ? s : (window.EDITION_BASE || '') + s;
+  // never print a raw e-mail address (anti-crawling)
+  const hideMail = (s) => String(s ?? '').replace(/@/g, ' [at] ');
 
   document.title = W.pageTitle || (W.year + ' ' + W.seriesName);
   $('navLogo').textContent = W.shortName;
@@ -21,6 +25,7 @@
   $('heroLocation').textContent = W.location;
 
   $('overviewText').innerHTML = esc(W.overview);
+  if (W.poster) $('overviewText').insertAdjacentHTML('afterend', '<div style="margin-top:2rem;"><a href="' + P(W.poster) + '" target="_blank" rel="noopener"><img src="' + P(W.poster) + '" alt="Poster" style="max-width:420px;width:100%;border-radius:12px;box-shadow:0 10px 30px rgba(0,0,0,0.12);"></a></div>');
 
   $('timeline').innerHTML = hasItems(W.importantDates) ? W.importantDates.map(d =>
     '<div class="timeline-item animate-on-scroll"><div class="timeline-date">' +
@@ -50,7 +55,7 @@
     '<div class="modal-abstract">' + esc(s.abstract) + '</div></div></div>').join('');
 
   if (W.programBook) {
-    $('programBook').innerHTML = '<a href="' + W.programBook + '" download class="btn-primary" style="display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;">Download Program Book</a>';
+    $('programBook').innerHTML = '<a href="' + P(W.programBook) + '" download class="btn-primary" style="display:inline-flex;align-items:center;gap:0.5rem;text-decoration:none;">Download Program Book</a>';
   }
   if (W.programNote) $('programNote').textContent = W.programNote;
   const chairIdx = {};
@@ -77,10 +82,10 @@
   }).join('') : tba('The program will be posted soon.');
 
   const photos = W.photos || [];
-  window.__photos = photos;
+  window.__photos = photos.map(p => ({ src: P(p.src), caption: p.caption }));
   if (hasItems(photos)) {
     $('photoGallery').innerHTML = photos.map((p, i) =>
-      '<div class="photo-item" onclick="openLightbox(' + i + ')"><img src="' + p.src + '" alt="' + esc(p.caption) + '">' +
+      '<div class="photo-item" onclick="openLightbox(' + i + ')"><img loading="lazy" src="' + P(p.src) + '" alt="' + esc(p.caption) + '">' +
       '<div class="photo-overlay"><div class="photo-caption">' + esc(p.caption) + '</div></div></div>').join('');
   } else {
     $('photos').style.display = 'none';
@@ -98,14 +103,18 @@
     '<div class="organizer-card animate-on-scroll ' + stagger(i) + '"><div class="organizer-name">' + esc(o.nameKo || o.nameEn) + '</div>' +
     (o.nameKo ? '<div class="organizer-name-en">' + esc(o.nameEn) + '</div>' : '') +
     '<div class="organizer-affiliation">' + esc(o.affiliation) + '</div></div>').join('');
+  if (hasItems(W.attendants)) {
+    $('organizersGrid').insertAdjacentHTML('afterend', '<div class="section-header" style="margin-top:3rem;"><h3 class="day-heading">Participants</h3>' +
+      '<p class="section-subtitle">' + W.attendants.map(esc).join('<br>') + '</p></div>');
+  }
 
   const cs = W.contacts || [];
   $('contactContent').innerHTML = cs.map((c, i) =>
     '<div style="display:flex;justify-content:space-between;align-items:center;padding:0.75rem 0;' + (i < cs.length - 1 ? 'border-bottom:1px solid rgba(0,0,0,0.08);' : '') + '">' +
     '<span style="font-weight:600;color:var(--text-primary);">' + esc(c.name) + '</span>' +
-    '<a href="mailto:' + c.email + '" style="color:var(--color-accent);text-decoration:none;font-family:\'JetBrains Mono\',monospace;font-size:0.95rem;">' + esc(c.email) + '</a></div>').join('');
+    '<span style="color:var(--color-accent);font-family:\'JetBrains Mono\',monospace;font-size:0.95rem;">' + hideMail(c.email) + '</span></div>').join('');
 
-  $('footerLogos').innerHTML = (W.logos || []).map(l => '<div class="footer-logo-item"><img src="' + l.src + '" alt="' + esc(l.alt) + '"></div>').join('');
+  $('footerLogos').innerHTML = (W.logos || []).map(l => '<div class="footer-logo-item"><img src="' + P(l.src) + '" alt="' + esc(l.alt) + '"></div>').join('');
   if (W.sponsorText) $('footerSponsor').innerHTML = '<span class="sponsor-label">후원</span><span class="sponsor-list">' + esc(W.sponsorText) + '</span>';
   else $('footerSponsor').remove();
   $('footerCopyright').textContent = '© ' + W.year + ' ' + W.seriesName + '.';
